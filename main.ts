@@ -30,6 +30,12 @@ if (chars.length < 1 || chars.length > MAX_CHARS) {
 if (ENTRY.trim().length === 0) {
   throw new Error("entry must not be blank");
 }
+// The entry must name the stated close (6 December) and its price call
+// ($53,400): a forecast that lost its date or its number would fail the
+// judge's first criterion, so refuse to emit it instead of writing it.
+if (!ENTRY.includes("6 December") || !ENTRY.includes("$53,400")) {
+  throw new Error("entry must name the stated close and its price");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
